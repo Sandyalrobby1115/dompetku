@@ -78,7 +78,7 @@
   .sheet {
     width: 100%; max-width: 28rem; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
     background: #141418; border: 1px solid #23232B; border-bottom: none; border-radius: 24px 24px 0 0;
-    padding: 12px 16px calc(env(safe-area-inset-bottom) + 20px);
+    padding: 12px 16px calc(max(8px, env(safe-area-inset-bottom) - 10px) + 16px);
     transform: translateY(100%); transition: transform .3s cubic-bezier(.32,.72,0,1);
   }
   .overlay.open .sheet { transform: translateY(0); }
@@ -126,7 +126,7 @@
     <h1 id="hdrTitle" class="text-[28px] font-bold leading-tight tracking-tight">Ringkasan</h1>
   </header>
 
-  <main id="main" class="noscroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4" style="padding-bottom: 170px">
+  <main id="main" class="noscroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4" style="padding-bottom: 145px">
 
     <!-- ===== RINGKASAN ===== -->
     <section id="view-summary" data-view class="space-y-3">
@@ -221,25 +221,25 @@
 </div>
 
 <!-- Bottom navigation -->
-<nav class="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-line bg-card/90 backdrop-blur-xl" style="padding-bottom: env(safe-area-inset-bottom)">
+<nav class="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-line bg-card/90 backdrop-blur-xl" style="padding-bottom: max(6px, calc(env(safe-area-inset-bottom) - 12px))">
   <div class="grid grid-cols-3">
-    <button class="tab flex flex-col items-center gap-1 pb-2 pt-2.5" data-tab="summary" aria-selected="true">
-      <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15.5 3.5A9 9 0 0 1 20.5 8.5H15.5z"/></svg>
+    <button class="tab flex flex-col items-center gap-0.5 py-2" data-tab="summary" aria-selected="true">
+      <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15.5 3.5A9 9 0 0 1 20.5 8.5H15.5z"/></svg>
       <span class="text-[11px] font-medium">Ringkasan</span>
     </button>
-    <button class="tab flex flex-col items-center gap-1 pb-2 pt-2.5" data-tab="history" aria-selected="false">
-      <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <button class="tab flex flex-col items-center gap-0.5 py-2" data-tab="history" aria-selected="false">
+      <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       <span class="text-[11px] font-medium">Riwayat</span>
     </button>
-    <button class="tab flex flex-col items-center gap-1 pb-2 pt-2.5" data-tab="budget" aria-selected="false">
-      <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1"/></svg>
+    <button class="tab flex flex-col items-center gap-0.5 py-2" data-tab="budget" aria-selected="false">
+      <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1"/></svg>
       <span class="text-[11px] font-medium">Anggaran</span>
     </button>
   </div>
 </nav>
 
 <!-- Tombol + -->
-<div class="pointer-events-none fixed inset-x-0 z-40 mx-auto max-w-md" style="bottom: calc(env(safe-area-inset-bottom) + 78px)">
+<div class="pointer-events-none fixed inset-x-0 z-40 mx-auto max-w-md" style="bottom: calc(max(6px, env(safe-area-inset-bottom) - 12px) + 66px)">
   <div class="flex justify-end px-5">
     <button id="fab" aria-label="Tambah transaksi" class="pointer-events-auto grid h-14 w-14 place-items-center rounded-full bg-inc text-base shadow-lg shadow-inc/25 transition active:scale-95">
       <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
