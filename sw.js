@@ -1,4 +1,4 @@
-const CACHE = 'dompetku-v4';
+const CACHE = 'dompetku-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = [
   'https://cdn.tailwindcss.com',
