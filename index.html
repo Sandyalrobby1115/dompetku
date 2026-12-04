@@ -128,7 +128,23 @@
   }
   #fab svg { width: 30px; height: 30px; transition: transform .35s var(--ease); }
   #fab:active { transform: scale(.9); }
-  #fab:active svg { transform: rotate(90deg); }
+  #fab { z-index: 8; }
+  .fab-open #fab svg { transform: rotate(135deg); }
+  .fab-scrim { position: absolute; inset: 0; z-index: 6; background: rgba(0, 0, 0, .5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .fab-open .fab-scrim { opacity: 1; pointer-events: auto; }
+  .fab-menu { position: absolute; z-index: 7; right: var(--gut); bottom: 98px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; }
+  .fab-item {
+    display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(24px) scale(.8); transform-origin: right bottom;
+    transition: transform .4s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; transition-delay: calc(var(--i) * 45ms);
+  }
+  .fab-open .fab-item { opacity: 1; transform: none; pointer-events: auto; }
+  .fab-item .lb { padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 700; background: rgb(var(--card)); border: 1px solid rgb(var(--line)); box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+  .fab-item .ci { position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: rgb(var(--base)); background: rgb(var(--c)); box-shadow: 0 8px 20px rgb(var(--c) / .45); }
+  .fab-item:active .ci { transform: scale(.92); }
+  .fab-item .ci svg { width: 24px; height: 24px; }
+  .fab-item[aria-selected="true"] .ci { box-shadow: 0 0 0 3px rgb(var(--base)), 0 0 0 5px rgb(var(--c)), 0 8px 20px rgb(var(--c) / .45); }
+  .fab-item[aria-selected="true"] .lb { border-color: rgb(var(--acc)); color: rgb(var(--acc)); }
+  .fab-item[data-add] .lb { background: rgb(var(--acc2)); color: rgb(var(--base)); border-color: transparent; }
 
   /* ===== Segmen bahasa ===== */
   .lang-seg { display: flex; gap: 4px; padding: 4px; background: rgb(var(--base)); border: 1px solid rgb(var(--line)); border-radius: 16px; }
@@ -334,6 +350,9 @@
     .tab { height: 40px; flex-direction: row; }
     .tab span { display: none; }
     #fab { width: 48px; height: 48px; bottom: 12px; }
+    .fab-menu { bottom: 72px; gap: 8px; }
+    .fab-item .ci { width: 38px; height: 38px; font-size: 18px; }
+    .fab-item .ci svg { width: 20px; height: 20px; }
     #fab svg { width: 24px; height: 24px; }
     .sheet { max-height: 96vh; max-height: 96dvh; }
   }
@@ -353,25 +372,6 @@
     </button>
   </header>
 
-  <nav id="dock" class="dock">
-    <i class="dock-ind"><b></b></i>
-    <button type="button" class="tab" data-tab="summary" aria-selected="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15.5 3.5A9 9 0 0 1 20.5 8.5H15.5z"/></svg>
-        <span data-i18n="tab.summary">Ringkasan</span>
-      </button>
-    <button type="button" class="tab" data-tab="history" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span data-i18n="tab.history">Riwayat</span>
-      </button>
-    <button type="button" class="tab" data-tab="budget" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1"/></svg>
-        <span data-i18n="tab.budget">Anggaran</span>
-      </button>
-    <button type="button" class="tab" data-tab="settings" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-        <span data-i18n="tab.settings">Setelan</span>
-      </button>
-  </nav>
 
   <div class="app-body">
     <main id="main" class="noscroll">
@@ -493,7 +493,15 @@
         </div>
       </section>
     </main>
-    <button id="fab" type="button" data-i18n-aria="txTitle" aria-label="Tambah transaksi">
+    <div id="fabScrim" class="fab-scrim"></div>
+    <div id="fabMenu" class="fab-menu">
+      <button type="button" class="fab-item" data-add style="--i:4;--c:var(--acc2)"><span class="lb" data-i18n="txTitle"></span><span class="ci">＋</span></button>
+      <button type="button" class="fab-item" data-tab="settings" aria-selected="false" style="--i:3;--c:var(--acc)"><span class="lb" data-i18n="tab.settings"></span><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span></button>
+      <button type="button" class="fab-item" data-tab="budget" aria-selected="false" style="--i:2;--c:var(--acc)"><span class="lb" data-i18n="tab.budget"></span><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1"/></svg></span></button>
+      <button type="button" class="fab-item" data-tab="history" aria-selected="false" style="--i:1;--c:var(--acc)"><span class="lb" data-i18n="tab.history"></span><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></button>
+      <button type="button" class="fab-item" data-tab="summary" aria-selected="true" style="--i:0;--c:var(--acc)"><span class="lb" data-i18n="tab.summary"></span><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15.5 3.5A9 9 0 0 1 20.5 8.5H15.5z"/></svg></span></button>
+    </div>
+    <button id="fab" type="button" aria-expanded="false" data-i18n-aria="txTitle" aria-label="Tambah transaksi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
   </div>
@@ -1067,15 +1075,14 @@
     budget:  () => [tr('tab.budget'), tr('hdr.budget', { m: monthLabel(curMonth()) })],
     settings: () => [tr('tab.settings'), tr('hdr.settings')]
   };
-  const COL = { summary: 0, history: 1, budget: 2, settings: 3 };
   let tab = 'summary';
   let chart = null;
   function setHeader() { const [a, b] = HDR[tab](); $('#hdrTitle').textContent = a; $('#hdrSub').textContent = b; }
   function setTab(t) {
     tab = t;
+    $('.app-body').classList.remove('fab-open');
     $$('[data-view]').forEach(v => v.classList.toggle('hidden', v.id !== 'view-' + t));
-    $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-    $('#dock').style.setProperty('--col', COL[t]);
+    $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
     setHeader();
     $('#main').scrollTop = 0;
     const vw = $('#view-' + t); vw.classList.remove('enter'); void vw.offsetWidth; vw.classList.add('enter');
@@ -1294,8 +1301,8 @@
     $('#recipList').innerHTML = [...new Set(state.tx.filter(t => t.person).map(t => t.person))].map(n => `<option value="${esc(n)}">`).join('');
     $('#txSave').textContent = isTf ? (form.mode === 'person' ? tr('sendPerson') : tr('saveTf')) : form.type === 'in' ? tr('saveIn') : tr('saveOut');
   }
-  function openTx() {
-    form = { type: 'out', cat: null, acc: form.acc, to: null, mode: form.mode };
+  function openTx(type) {
+    form = { type: type || 'out', cat: null, acc: form.acc, to: null, mode: form.mode };
     $('#person').value = '';
     $('#amount').value = ''; $('#note').value = ''; $('#date').value = ymd(new Date());
     $('#txErr').classList.add('hidden');
@@ -1378,13 +1385,13 @@
   function diagText() {
     const m = viewMetrics();
     const fix = getComputedStyle(document.documentElement).getPropertyValue('--vfix').trim() || '0px';
-    const nav = Math.round($('.dock').getBoundingClientRect().bottom);
+    const nav = Math.round($('#fab').getBoundingClientRect().bottom);
     return [`viewport ${m.iw}×${m.ih}`, `screen ${m.sw}×${m.sh}`, `safe-area top ${m.sat} · bottom ${m.sab}`,
       `fixed-bottom ${m.fb} · nav-bottom ${nav}`, `fix ${fix}`, `standalone ${isStandalone()}`].join('\n');
   }
 
   /* ================= Event ================= */
-  $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-goto]'); if (g) setTab(g.dataset.goto);
     const c = e.target.closest('[data-close]'); if (c) closeOverlay('#' + c.closest('.overlay').id);
@@ -1404,7 +1411,17 @@
     applyStatic(); renderAll();
   });
 
-  $('#fab').addEventListener('click', openTx);
+  const appBody = $('.app-body');
+  const closeFab = () => { appBody.classList.remove('fab-open'); $('#fab').setAttribute('aria-expanded', 'false'); };
+  $('#fab').addEventListener('click', () => {
+    const open = !appBody.classList.contains('fab-open');
+    appBody.classList.toggle('fab-open', open); $('#fab').setAttribute('aria-expanded', String(open));
+  });
+  $('#fabScrim').addEventListener('click', closeFab);
+  $('#fabMenu').addEventListener('click', e => { const b = e.target.closest('.fab-item'); if (!b) return; closeFab();
+    if (b.dataset.tab) setTab(b.dataset.tab); else openTx('out');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFab(); });
   $('#eye').addEventListener('click', () => {
     masked = !masked;
     try { localStorage.setItem(HKEY, masked ? '1' : '0'); } catch (e) { /* abaikan */ }
@@ -1608,7 +1625,7 @@
 =====================================================================
  sw.js  (simpan di root, sejajar dengan index.html)
 =====================================================================
-const CACHE = 'dompetku-v12';
+const CACHE = 'dompetku-v14';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = [
   'https://cdn.tailwindcss.com',
