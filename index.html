@@ -57,7 +57,7 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; overscroll-behavior: none; }
-  html { background: rgb(var(--base)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { background: rgb(var(--card)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     font-family: ui-rounded, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     color: rgb(var(--tx)); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
@@ -104,13 +104,9 @@
   }
 
   /* ===== Dock kaca melayang ===== */
-  .dock-wrap { flex: none; padding: 4px 12px max(calc(var(--sabc) - 6px), 10px); position: relative; z-index: 5; }
+  .dock-wrap { flex: none; position: relative; z-index: 5; padding: 0 8px max(var(--sabc), 8px); background: rgb(var(--card)); border-top: 1px solid rgb(var(--line)); box-shadow: 0 -12px 28px rgba(0, 0, 0, .35); }
   .dock {
-    position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 64px; border-radius: 26px;
-    background: rgb(var(--card) / .78); border: 1px solid rgb(var(--line) / .9);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
-    --col: 0;
+    position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 62px; --col: 0;
   }
   .dock-ind {
     position: absolute; top: 0; bottom: 0; left: 0; width: 20%; padding: 7px 5px; pointer-events: none;
@@ -338,7 +334,7 @@
     #hdrSub { display: none; }
     #hdrTitle { font-size: 20px; }
     .app-head { padding-bottom: 4px; }
-    .dock { height: 52px; border-radius: 22px; }
+    .dock { height: 50px; }
     .tab span { display: none; }
     #fab { width: 44px; height: 44px; margin-top: -12px; }
     #fab svg { width: 22px; height: 22px; }
@@ -1615,7 +1611,7 @@
 =====================================================================
  sw.js  (simpan di root, sejajar dengan index.html)
 =====================================================================
-const CACHE = 'dompetku-v7';
+const CACHE = 'dompetku-v8';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = [
   'https://cdn.tailwindcss.com',
